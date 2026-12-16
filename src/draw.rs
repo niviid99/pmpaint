@@ -18,7 +18,7 @@ impl Default for Pixel {
 }
 
 pub struct Canvas {
-    pixels: [Pixel; 800 * 600],
+    pixels: Box<[Pixel]>,
     update_required: bool,
     pixeloptbuffer: RenderTexture2D,
 }
@@ -26,7 +26,7 @@ pub struct Canvas {
 impl Canvas {
     pub fn new(rl: &mut RaylibHandle, thread: &RaylibThread) -> Self {
         Self {
-            pixels: [Pixel::default(); 800 * 600],
+            pixels: vec![Pixel::default(); 800 * 600].into_boxed_slice(),
             update_required: true,
             pixeloptbuffer: rl.load_render_texture(thread, 800, 600).unwrap(),
         }
@@ -41,7 +41,7 @@ impl Canvas {
         let header = b"P6\n800 600\n255\n";
         let _ = file.write(header);
 
-        let mut data = [0u8; 800 * 600 * 3];
+        let mut data = vec![0u8; 800 * 600 * 3].into_boxed_slice();
         let mut index: usize = 0;
         for pixel in &self.pixels {
             if pixel.painted {
@@ -56,7 +56,7 @@ impl Canvas {
             index += 3;
         }
 
-        let _ = file.write(&data);
+        let _ = file.write(data.as_ref());
 
         println!("Saved as canvas.ppm (or not? :3)");
     }
