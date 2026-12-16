@@ -44,9 +44,15 @@ impl Canvas {
         let mut data = [0u8; 800 * 600 * 3];
         let mut index: usize = 0;
         for pixel in &self.pixels {
-            data[index] = pixel.color.r;
-            data[index + 1] = pixel.color.g;
-            data[index + 2] = pixel.color.b;
+            if pixel.painted {
+                data[index] = pixel.color.r;
+                data[index + 1] = pixel.color.g;
+                data[index + 2] = pixel.color.b;
+            } else {
+                data[index] = 0;
+                data[index + 1] = 0;
+                data[index + 2] = 0;
+            }
             index += 3;
         }
 
