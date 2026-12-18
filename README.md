@@ -1,3 +1,4 @@
+# moved to https://git.theniviid99.ru/niv/pmpaint
 # pmpaint - simple paint app on rust
 
 ## Supported platforms
